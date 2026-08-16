@@ -1,0 +1,27 @@
+table users {
+  id int [primary key]
+  name string
+  password string
+}
+
+table user_roles {
+  user_id int [ref: <> users.id]
+  role_id int [ref: <> roles.id]
+}
+
+table roles {
+  id int [primary key]
+  role_name string
+}
+
+table games {
+  id int [primary key]
+  starting_money float
+  teacher int [ref: < users.id]
+}
+
+table lobbies {
+  game int [ref: - games.id]
+  join_key string [unique]
+  participants int [ref: <> users.id]
+}
