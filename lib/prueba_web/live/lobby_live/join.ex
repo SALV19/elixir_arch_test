@@ -10,16 +10,18 @@ defmodule PruebaWeb.LobbyLive.Join do
 
   @impl true
   def handle_event("join_lobby", %{"join_key" => join_key}, socket) do
-    case Games.get_lobby!(join_key) do
+    case Games.get_lobby_by_key(join_key) do
       nil ->
         {:noreply,
          socket
-         |> put_flash(:error, message: "No lobby found with that key")}
+         |> put_flash(:error, "No lobby found with that key")}
 
       _lobby ->
+        IO.puts("lobby")
+
         {:noreply,
          socket
-         |> push_navigate(to: "/game")}
+         |> push_navigate(to: ~p"/games/#{join_key}")}
     end
   end
 end

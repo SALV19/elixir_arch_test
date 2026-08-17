@@ -83,7 +83,7 @@ defmodule PruebaWeb.LobbyLive.Form do
 
   defp save_lobby(socket, :new, lobby_params) do
     case Games.create_lobby(lobby_params) do
-      {:ok, lobby} ->
+      {:ok, _lobby} ->
         {:noreply,
          socket
          |> put_flash(:info, "Lobby created successfully")

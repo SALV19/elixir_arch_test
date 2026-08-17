@@ -132,6 +132,7 @@ defmodule Prueba.Games do
 
   """
   def get_lobby!(id), do: Repo.get!(Lobby, id)
+  def get_lobby_by_key(key), do: Repo.get_by(Lobby, join_key: key)
 
   @doc """
   Creates a lobby.
