@@ -83,7 +83,7 @@ defmodule PruebaWeb.UserLive.Registration do
     end
   end
 
-  def handle_event("validate", %{"user" => %{"email" => email}, "role" => role} = params, socket) do
+  def handle_event("validate", %{"user" => %{"email" => email}, "role" => role}, socket) do
     changeset =
       Accounts.change_user_email(%User{}, %{email: email, role: role}, validate_unique: false)
 

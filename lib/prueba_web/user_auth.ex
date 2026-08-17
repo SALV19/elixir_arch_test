@@ -212,7 +212,32 @@ defmodule PruebaWeb.UserAuth do
       end
   """
   def on_mount(:mount_current_scope, _params, session, socket) do
+    IO.puts("Mounting")
     {:cont, mount_current_scope(socket, session)}
+  end
+
+  def on_mount(:teacher, _params, _session, socket) do
+    case socket.assigns.current_scope do
+      %{user: %{roles: [%{role_name: "teacher"} | _]}} ->
+        IO.puts("Success")
+        {:cont, socket}
+
+      %{user: nil} ->
+        IO.puts("No user")
+
+        {:halt,
+         socket
+         |> Phoenix.LiveView.put_flash(:error, "Solo profesores pueden crear lobbies")
+         |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")}
+
+      error ->
+        IO.inspect(error)
+
+        {:halt,
+         socket
+         |> Phoenix.LiveView.put_flash(:error, "Error")
+         |> Phoenix.LiveView.redirect(to: ~p"/")}
+    end
   end
 
   def on_mount(:require_authenticated, _params, session, socket) do

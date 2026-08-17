@@ -1,0 +1,139 @@
+<div class="min-h-screen relative overflow-hidden bg-slate-950 flex items-center justify-center px-4">
+  <!-- Background decorations -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
+    
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl">
+    </div>
+    
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+                w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-3xl">
+    </div>
+  </div>
+  
+  <div class="relative w-full max-w-md">
+    <!-- Card -->
+    <div class="bg-white/[0.07] backdrop-blur-xl border border-white/10
+                rounded-2xl shadow-2xl p-8">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <div class="mx-auto mb-5 w-16 h-16 rounded-2xl
+                    bg-gradient-to-br from-blue-500 to-violet-600
+                    flex items-center justify-center shadow-lg shadow-blue-500/20">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-8 h-8 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+            />
+          </svg>
+        </div>
+        
+        <h1 class="text-3xl font-bold text-white tracking-tight">Unirse a un lobby</h1>
+        
+        <p class="text-slate-400 mt-2 text-sm">Ingresa la clave que te proporcionó tu profesor</p>
+      </div>
+      
+      <form phx-submit="join_lobby">
+        <!-- Access key -->
+        <div class="mb-6">
+          <label
+            for="join_key"
+            class="block text-sm font-medium text-slate-300 mb-2"
+          >
+            Clave de acceso
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 text-slate-500"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a2 2 0 01-2-2v-3.586a1 1 0 01.293-.707l7.964-7.964A6 6 0 0121 9z"
+                />
+              </svg>
+            </div>
+            
+            <input
+              type="text"
+              id="join_key"
+              name="join_key"
+              placeholder="Ej. ABC123"
+              autocomplete="off"
+              class="w-full bg-slate-900/70 border border-slate-700
+                     text-white placeholder-slate-600
+                     rounded-xl py-3.5 pl-12 pr-4
+                     outline-none transition-all
+                     focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20
+                     hover:border-slate-600"
+            />
+          </div>
+          
+          <p class="mt-2 text-xs text-slate-500">
+            La clave distingue entre mayúsculas y minúsculas.
+          </p>
+        </div>
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="w-full py-3.5 px-4 rounded-xl
+                 bg-gradient-to-r from-blue-600 to-violet-600
+                 hover:from-blue-500 hover:to-violet-500
+                 text-white font-semibold
+                 shadow-lg shadow-blue-600/20
+                 transition-all duration-200
+                 hover:shadow-blue-500/30
+                 hover:-translate-y-0.5
+                 active:translate-y-0
+                 flex items-center justify-center gap-2"
+        >
+          <span>Entrar al lobby</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-5 h-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13 7l5 5m0 0l-5 5m5-5H6"
+            />
+          </svg>
+        </button>
+      </form>
+      <!-- Teacher link -->
+      <div class="mt-7 pt-6 border-t border-white/10 text-center">
+        <p class="text-sm text-slate-500">
+          ¿Eres profesor?
+          <.link
+            navigate="/lobbies/new"
+            class="text-blue-400 hover:text-blue-300 font-medium transition-colors"
+          >
+            Crear un lobby
+          </.link>
+        </p>
+      </div>
+    </div>
+    <!-- Footer -->
+    <p class="text-center text-xs text-slate-600 mt-6">
+      Ingresa con la clave proporcionada por tu profesor
+    </p>
+  </div>
+</div>

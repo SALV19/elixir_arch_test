@@ -58,6 +58,18 @@ defmodule PruebaWeb.Router do
   scope "/", PruebaWeb do
     pipe_through [:browser]
 
+    live_session :teacher,
+      on_mount: [
+        {PruebaWeb.UserAuth, :mount_current_scope},
+        {PruebaWeb.UserAuth, :teacher}
+      ] do
+      live "/lobbies/new", LobbyLive.Form, :new
+    end
+  end
+
+  scope "/", PruebaWeb do
+    pipe_through [:browser]
+
     live_session :current_user,
       on_mount: [{PruebaWeb.UserAuth, :mount_current_scope}] do
       live "/users/register", UserLive.Registration, :new
@@ -75,7 +87,6 @@ defmodule PruebaWeb.Router do
       live "/games/:id/edit", GameLive.Form, :edit
 
       live "/lobbies", LobbyLive.Index, :index
-      live "/lobbies/new", LobbyLive.Form, :new
       live "/lobbies/:id", LobbyLive.Show, :show
       live "/lobbies/:id/edit", LobbyLive.Form, :edit
     end
