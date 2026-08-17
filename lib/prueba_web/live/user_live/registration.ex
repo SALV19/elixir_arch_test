@@ -32,6 +32,13 @@ defmodule PruebaWeb.UserLive.Registration do
             required
             phx-mounted={JS.focus()}
           />
+          <.input
+            field={@form[:role]}
+            label="Soy profesor"
+            type="checkbox"
+            name="role"
+            id="role"
+          />
 
           <.button phx-disable-with="Creating account..." class="btn btn-primary w-full">
             Create an account
@@ -50,13 +57,12 @@ defmodule PruebaWeb.UserLive.Registration do
 
   def mount(_params, _session, socket) do
     changeset = Accounts.change_user_email(%User{}, %{}, validate_unique: false)
-
     {:ok, assign_form(socket, changeset), temporary_assigns: [form: nil]}
   end
 
   @impl true
-  def handle_event("save", %{"user" => user_params}, socket) do
-    case Accounts.register_user(user_params) do
+  def handle_event("save", %{"user" => _user, "role" => _role} = params, socket) do
+    case Accounts.register_user(params) do
       {:ok, user} ->
         {:ok, _} =
           Accounts.deliver_login_instructions(
@@ -77,8 +83,10 @@ defmodule PruebaWeb.UserLive.Registration do
     end
   end
 
-  def handle_event("validate", %{"user" => user_params}, socket) do
-    changeset = Accounts.change_user_email(%User{}, user_params, validate_unique: false)
+  def handle_event("validate", %{"user" => %{"email" => email}, "role" => role} = params, socket) do
+    changeset =
+      Accounts.change_user_email(%User{}, %{email: email, role: role}, validate_unique: false)
+
     {:noreply, assign_form(socket, Map.put(changeset, :action, :validate))}
   end
 

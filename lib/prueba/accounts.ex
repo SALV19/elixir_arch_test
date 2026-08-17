@@ -6,7 +6,7 @@ defmodule Prueba.Accounts do
   import Ecto.Query, warn: false
   alias Prueba.Repo
 
-  alias Prueba.Accounts.{User, UserToken, UserNotifier}
+  alias Prueba.Accounts.{User, UserToken, UserNotifier, UserRole}
 
   ## Database getters
 
@@ -62,6 +62,7 @@ defmodule Prueba.Accounts do
 
   ## User registration
 
+  @dialyzer {:nowarn_function, register_user: 1}
   @doc """
   Registers a user.
 
@@ -74,10 +75,42 @@ defmodule Prueba.Accounts do
       {:error, %Ecto.Changeset{}}
 
   """
-  def register_user(attrs) do
-    %User{}
-    |> User.email_changeset(attrs)
-    |> Repo.insert()
+  def register_user(%{"user" => email, "role" => role}) do
+    role_id =
+      case role do
+        "true" ->
+          Map.get(get_role_by_name("teacher"), :id)
+
+        "false" ->
+          Map.get(get_role_by_name("student"), :id)
+      end
+
+    Ecto.Multi.new()
+    |> Ecto.Multi.insert(
+      :user,
+      %User{}
+      |> User.email_changeset(email)
+    )
+    |> Ecto.Multi.insert(
+      :user_role,
+      fn %{user: user} ->
+        %UserRole{}
+        |> UserRole.changeset(%{
+          user_id: user.id,
+          role_id: role_id
+        })
+      end
+    )
+    |> Repo.transaction()
+    |> case do
+      {:ok, %{user: user}} ->
+        {:ok, user}
+
+      {:error, operation, reason, changes} ->
+        IO.inspect(operation, label: "Operation")
+        IO.inspect(reason, label: "Reason")
+        IO.inspect(changes, label: "Changes")
+    end
   end
 
   ## Settings
@@ -325,6 +358,7 @@ defmodule Prueba.Accounts do
 
   """
   def get_role!(id), do: Repo.get!(Role, id)
+  def get_role_by_name(role), do: Repo.get_by(Role, %{role_name: role})
 
   @doc """
   Creates a role.

@@ -9,3 +9,8 @@
 #
 # We recommend using the bang functions (`insert!`, `update!`
 # and so on) as they will fail if something goes wrong.
+alias Prueba.Accounts
+
+Accounts.create_role(%{role_name: "student"})
+Accounts.create_role(%{role_name: "teacher"})
+Accounts.create_role(%{role_name: "admin"})
