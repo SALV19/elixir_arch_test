@@ -146,10 +146,25 @@ defmodule Prueba.Games do
       {:error, %Ecto.Changeset{}}
 
   """
+  @dialyzer {:nowarn_function, create_lobby: 1}
   def create_lobby(attrs) do
-    %Lobby{}
-    |> Lobby.changeset(attrs)
-    |> Repo.insert()
+    Ecto.Multi.new()
+    |> Ecto.Multi.insert(
+      :game,
+      %Game{}
+      |> Game.changeset(attrs)
+    )
+    |> Ecto.Multi.insert(
+      :lobby,
+      fn %{game: game} ->
+        lobby = Map.merge(attrs, %{game_id: game.id})
+        IO.inspect(lobby, label: "Lobby")
+
+        %Lobby{}
+        |> Lobby.changeset(lobby)
+      end
+    )
+    |> Repo.transaction()
   end
 
   @doc """

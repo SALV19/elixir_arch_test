@@ -15,8 +15,8 @@ defmodule Prueba.Games.Lobby do
   @doc false
   def changeset(lobby, attrs) do
     lobby
-    |> cast(attrs, [:join_key])
-    |> validate_required([:join_key])
-    |> unique_constraint(:join_key)
+    |> cast(attrs, [:join_key, :game_id])
+    |> validate_required([:join_key, :game_id])
+    |> unique_constraint([:join_key, :game_id])
   end
 end

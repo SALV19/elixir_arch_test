@@ -82,7 +82,13 @@ defmodule PruebaWeb.LobbyLive.Form do
   end
 
   defp save_lobby(socket, :new, lobby_params) do
-    case Games.create_lobby(lobby_params) do
+    game_params =
+      Map.merge(lobby_params, %{
+        teacher_id: socket.assigns.current_scope.user.id,
+        starting_money: 1000
+      })
+
+    case Games.create_lobby(game_params) do
       {:ok, _lobby} ->
         {:noreply,
          socket
