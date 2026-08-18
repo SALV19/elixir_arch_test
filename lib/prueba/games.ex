@@ -139,7 +139,7 @@ defmodule Prueba.Games do
 
   ## Examples
 
-      iex> create_lobby(%{field: value})
+      iex> create_lobby(%{join_key: key, teacher_id: user_id})
       {:ok, %Lobby{}}
 
       iex> create_lobby(%{field: bad_value})

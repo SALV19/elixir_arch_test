@@ -94,4 +94,10 @@ defmodule PruebaWeb.Router do
     post "/users/log-in", UserSessionController, :create
     delete "/users/log-out", UserSessionController, :delete
   end
+
+  scope "/api", PruebaWeb do
+    pipe_through [:api]
+
+    get "/lobbies", LobbyController, :index
+  end
 end
